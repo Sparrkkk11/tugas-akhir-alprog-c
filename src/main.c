@@ -1,9 +1,10 @@
+#include <stdio.h>
 #include "library/models.h"
 #include "library/billing.h"
+#include "library/algorithm.h"
+#include "library/ui.h"
 
-#include <stdio.h>
-
-int main(){
+int main(void) {
     SesiPC daftarPC[MAX_PC];
 
     initDataPC(daftarPC, MAX_PC);

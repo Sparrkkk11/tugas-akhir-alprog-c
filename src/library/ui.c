@@ -135,7 +135,3 @@ int bacaInputAngka(int min, int max){
         printf(" [!] Input tidak valid. Masukkan angka %d sampai %d. \n", min, max);
     }
 }
-
-int main(){
-    
-}
