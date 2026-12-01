@@ -22,6 +22,7 @@ typedef struct {
     char namaPenyewa[50];
     int durasiTotal; //dalam menit
     int durasiTerpakai;
+    int sisaWaktu;
     int totalBiaya;
     StatusPC status;
 } SesiPC;
