@@ -11,7 +11,7 @@ Operator warnet sering memantau pc secara langsung dan mengatur waktu unit pc de
 Membangun **aplikasi berbasis terminal (CLI)** menggunakan bahasa pemrograman (C) yang ringan, cepat, dan mudah dioperasikan melalui keyboard. Aplikasi ini berfungsi untuk mencatat transaksi pembelian paket, menghitung estimasi waktu selesai, mengurutkan prioritas bilik yang waktunya segera habis, serta mencari status pelanggan atau nomor PC secara instan.
 
 ## 4. Batasan Sistem
-* Sistem **hanya** melakukan operasi perhitungan dan perkiraan, jadi tidak data yang ada tidak sepenuhnya sesuai dengan keadaan yang sebenarnya.
+* Sistem **hanya** melakukan operasi perhitungan dan perkiraan, jadi data yang ada tidak sepenuhnya sesuai dengan keadaan yang sebenarnya.
 * Penyimpanan data bersifat sementara di memori utama (*in-memory* menggunakan *Array/Slice of Struct*) selama program berjalan, **tanpa menggunakan database** eksternal maupun koneksi jaringan (*client-server*).
 
 ## 5. Rencana Struktur Data & Algoritma
@@ -19,7 +19,7 @@ Membangun **aplikasi berbasis terminal (CLI)** menggunakan bahasa pemrograman (C
 ### A. Rencana Atribut `Struct`
 
 | Nama Atribut    | Tipe Data | Keterangan                                                |
-|-----------------| ----------| ----------------------------------------------------------|
+|:----------------| :---------| :---------------------------------------------------------|
 | `nomorPc`       | `int`     | Nomor identitas bilik komputer (contoh: 1 - 20)           |
 | `namaPenyewa `  | `char`    | Nama atau inisial penyewa bilik                           |
 | `durasiTotal`   | `int`     | Total durasi paket yang dibeli (dalam satuan menit)       |
