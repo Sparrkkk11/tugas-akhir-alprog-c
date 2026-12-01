@@ -28,6 +28,7 @@ typedef struct {
     char namaPenyewa[50];
     int durasiTotal;
     int durasiTerpakai;
+    int sisaWaktu;
     int totalBiaya;
     StatusPC status;
 } SesiPC;
@@ -58,9 +59,9 @@ typedef struct {
   * `int linearSearchByPenyewa(SesiPC pc[], int jumlah, char keyword[])`\
   Mencari indeks PC berdasarkan nama pelanggan.
 * ### Modul `ui.c` (Dual Panel & Validasi):
-  * `void renderPanelStatik(...)`\
+  * `void renderPanelStatik(int terisi, int kosong, int hampir_habis, int pendapatan)`\
   Menampilkan baris ringkasan atas.
-  * `void renderViewportDinamis(...)`\
+  * `void renderViewportDinamis(SesiPC pc[], int jumlah, ViewMode mode, int indeks_cari)`\
   Menampilkan tabel sesuai ViewMode (PC_TERISI, HASIL_CARI, atau SEMUA_PC).
   * `void renderPanelBawah()`\
   Menampilkan daftar opsi menu operator.
