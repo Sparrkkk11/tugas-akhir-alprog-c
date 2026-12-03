@@ -11,7 +11,7 @@ int main(void) {
     int program_aktif = 1;
     ViewMode active_view = VIEW_PC_TERISI;
     int indeks_cari = -1;
-    int simulasi_menit = 1;
+    int simulasi_menit = 0;
 
     while (program_aktif) {
         if (simulasi_menit > 0) {

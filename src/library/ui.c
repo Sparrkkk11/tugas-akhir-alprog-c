@@ -43,7 +43,7 @@ void renderViewportDinamis(SesiPC pc[], int jumlah, ViewMode mode, int indeks_ca
             sortBySisaWaktu(temp, jumlah_aktif);
 
             printf("  ____________________________________________________________________________  \n");
-            printf(" | %-4s | %-15s | %-9s | %-8s | %-12s | %s |\n", "PC", "Penyewa", "Paket", "Sisa", "Progres", "Status");
+            printf(" | %-4s | %-15s | %-7s | %-7s | %-12s | %-14s |\n", "PC", "Penyewa", "Paket", "Sisa", "Progres", "Status");
             printf("  ----------------------------------------------------------------------------  \n");
 
             for (int i = 0; i < jumlah_aktif; i++) {
@@ -57,11 +57,12 @@ void renderViewportDinamis(SesiPC pc[], int jumlah, ViewMode mode, int indeks_ca
                 const char *label_status = (temp[i].status == WAKTU_HABIS) ? "WAKTU HABIS" :
                                             (temp[i].status == HAMPIR_HABIS) ? "HAMPIR HABIS" : "AKTIF";
 
-                printf(" | PC%02d | %-15s | %3d mnt | %3d mnt | [%s] | %s\n",
+                printf(" | PC%02d | %-15s | %3d mnt | %3d mnt | [%s] | %-14s |\n",
                         temp[i].nomorPC, temp[i].namaPenyewa, temp[i].durasiTotal, temp[i].sisaWaktu,
                         progress, label_status
                 );
             }
+            printf(" |____________________________________________________________________________| \n\n");
             break;
         }
 
@@ -83,7 +84,7 @@ void renderViewportDinamis(SesiPC pc[], int jumlah, ViewMode mode, int indeks_ca
                 printf("Durasi Paket    : %d menit (Terpakai: %d mnt | Sisa: %d mnt)\n",
                         target.durasiTotal, target.durasiTerpakai, target.sisaWaktu
                 );
-                printf("Total Biaya     : Rp %d\n", target.totalBiaya);
+                printf("Total Biaya     : Rp %d\n\n", target.totalBiaya);
             }
             break;
         }
@@ -93,21 +94,22 @@ void renderViewportDinamis(SesiPC pc[], int jumlah, ViewMode mode, int indeks_ca
             printf("============================ DAFTAR SELURUH UNIT PC ============================\n\n");
             sortByNomorPC(pc, jumlah);
             printf("  ____________________________________________________________________________  \n");
-            printf(" | %-4s | %-15s | %-10s | %-10s | %s | \n","PC", "Penyewa", "Sisa Waktu", "Biaya", "Status");
+            printf(" | %-4s | %-15s | %-12s | %-12s | %-19s | \n","PC", "Penyewa", "Sisa Waktu", "Biaya", "Status");
             printf("  ----------------------------------------------------------------------------  \n");
 
             for (int i = 0; i < jumlah; i++) {
                 if (pc[i].status == KOSONG) {
-                    printf(" | PC%02d | %-15s | %-10s | %-10s | KOSONG | \n", pc[i].nomorPC, "-", "-", "-");
+                    printf(" | PC%02d | %-15s | %-12s | %-12s | %-19s | \n", pc[i].nomorPC, "-", "-", "-", "KOSONG");
                 } else {
                     const char *label_status = (pc[i].status == WAKTU_HABIS) ? "WAKTU HABIS" :
                                                 (pc[i].status == HAMPIR_HABIS) ? "HAMPIR HABIS" : "AKTIF";
 
-                    printf(" | PC%02d | %-15s | %3d mnt | Rp %-7d | %s | \n", 
+                    printf(" | PC%02d | %-15s | %-8d mnt | Rp %-9d | %-19s | \n", 
                         pc[i].nomorPC, pc[i].namaPenyewa, pc[i].sisaWaktu, pc[i].totalBiaya, label_status
                     );
                 }
             }
+            printf(" |____________________________________________________________________________| \n\n");
             break;
         }
 
@@ -119,7 +121,7 @@ void renderPanelBawah(){
     printf("%*s%s\n", 33, "", "MENU OPERATOR");
     printf("    %-23s%-26s%-27s\n", "[1] Check-in PC", "[3] Tambah Waktu", "[5] Tampilkan Semua PC");
     printf("    %-23s%-26s%-27s\n", "[2] Check-out PC", "[4] Tampilkan PC Terisi", "[6] Cari Unit PC");
-    printf("%*s%s\n", 31, "", "[0] Keluar Program");
+    printf("%*s%s\n\n", 31, "", "[0] Keluar Program");
     printf("================================================================================\n");
 }
 
