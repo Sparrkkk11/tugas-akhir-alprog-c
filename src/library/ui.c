@@ -47,7 +47,7 @@ void renderViewportDinamis(SesiPC pc[], int jumlah, ViewMode mode, int indeks_ca
             printf("  ----------------------------------------------------------------------------  \n");
 
             for (int i = 0; i < jumlah_aktif; i++) {
-                int bar = (temp[i].durasiTotal > 0) ? (temp[i].durasiTerpakai * 10) / temp[i].durasiTerpakai : 0 ;
+                int bar = (temp[i].durasiTotal > 0) ? (temp[i].durasiTerpakai * 10) / temp[i].durasiTotal : 0 ;
                 char progress[11];
                 for (int j = 0; j < 10; j++) {
                     progress[j] = (j < bar) ? '#' : '.';

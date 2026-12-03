@@ -26,7 +26,7 @@ int main(void) {
         renderViewportDinamis(daftarPC, MAX_PC, active_view, indeks_cari);
 
         renderPanelBawah();
-        int menu = bacaInputAngka(0, 6);
+        int menu = bacaInputAngka(0, 7);
 
         switch (menu) {
             case 1: //Check-in PC
@@ -105,9 +105,13 @@ int main(void) {
                 break;
             }
 
+            case 7://Simulasi waktu +10
+                simulasi_menit = 10;
+                break;
+
             case 0:
-            program_aktif = 0;
-            break;
+                program_aktif = 0;
+                break;
         }
     }
 
